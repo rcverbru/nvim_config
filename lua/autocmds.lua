@@ -1,1 +1,29 @@
 require "nvchad.autocmds"
+
+-- Make sure the tabufline shows up after persistence restores a session.
+-- dashboard-nvim hides the tabline and restores its saved value on BufEnter,
+-- which can clobber the tabufline that NvChad enables while the session loads.
+-- vim.api.nvim_create_autocmd("User", {
+--   pattern = "PersistenceLoadPost",
+--   callback = function()
+--     vim.schedule(function()
+--       -- rebuild the per-tab buffer list from whatever is listed now
+--       for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+--         local bufs = vim.tbl_filter(function(buf)
+--           return vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted
+--         end, vim.t[tab].bufs or {})
+--         for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+--           if vim.bo[buf].buflisted and not vim.tbl_contains(bufs, buf) then
+--             table.insert(bufs, buf)
+--           end
+--         end
+--         vim.t[tab].bufs = bufs
+--       end
+--
+--       pcall(vim.api.nvim_del_augroup_by_name, "TabuflineLazyLoad")
+--       vim.o.showtabline = 2
+--       vim.o.tabline = "%!v:lua.require('nvchad.tabufline.modules')()"
+--       dofile(vim.g.base46_cache .. "tbline")
+--     end)
+--   end,
+-- })

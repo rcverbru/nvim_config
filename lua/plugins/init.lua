@@ -13,6 +13,28 @@ return {
     }
   },
 
+  -- {
+  --   'nvimdev/dashboard-nvim',
+  --   event = 'VimEnter',
+  --   config = function()
+  --     require('dashboard').setup {
+  --       -- config
+  --     }
+  --   end,
+  --   dependencies = { {'nvim-tree/nvim-web-devicons'} }
+  -- },
+  {
+    "harrisoncramer/gitlab.nvim",
+    -- branch = "main", -- Uncomment to use a stable version. The default, possibly unstable, but more actively maintained branch is `develop`.
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "dlyongemallo/diffview-plus.nvim", -- Maintained fork of "sindrets/diffview.nvim".
+      "stevearc/dressing.nvim", -- Recommended but not required. Better UI for pickers.
+      "nvim-tree/nvim-web-devicons", -- Recommended but not required. Icons in discussion tree.
+    },
+    ---@type GitlabSettings
+    opts = {}, -- Your configuration
+  },
   -- These are some examples, uncomment them if you want to see them work!
   {
     "neovim/nvim-lspconfig",
